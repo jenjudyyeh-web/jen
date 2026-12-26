@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6d56">
+  <title>尋找我的寵物 Find My Pet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">🐾</div>
+      <div><p class="eyebrow">FIND MY PET</p><h1>尋找我的寵物</h1></div>
+      <button class="quiet-button" id="homeButton" type="button">⌂ 首頁</button>
+    </header>
+
+    <section id="homeScreen" class="panel home-screen">
+      <div class="hero-art" aria-hidden="true"><span>🌿</span><span class="hero-pet">🐱</span><span>🌼</span></div>
+      <p class="eyebrow">準備好開始冒險了嗎？</p>
+      <h2>牠躲在哪裡呢？</h2>
+      <p class="intro">仔細觀察場景，在時間結束前找到走失的小夥伴！</p>
+      <h3>選擇你的尋找目標</h3>
+      <div class="pet-picker" id="petPicker" role="group" aria-label="選擇寵物"></div>
+      <button id="startButton" class="primary-button" type="button">開始尋找 <span>→</span></button>
+      <p class="small-note">免費遊玩・免登入・支援手機與電腦</p>
+    </section>
+
+    <section id="gameScreen" class="panel game-screen hidden" aria-live="polite">
+      <div class="stats">
+        <div><span class="stat-label">目前關卡</span><strong id="levelStat">1 / 5</strong></div>
+        <div><span class="stat-label">本關剩餘</span><strong id="timerStat">60 秒</strong></div>
+        <div><span class="stat-label">累積分數</span><strong id="totalStat">0</strong></div>
+      </div>
+      <div class="target-banner"><span>正在尋找</span><strong id="targetName">🐱 虎斑貓</strong><span id="levelName">客廳大搜索</span></div>
+      <div class="scene-heading"><div><h2 id="sceneTitle">客廳大搜索</h2><p id="sceneTip">仔細看看每個角落！</p></div><span id="sceneEmoji" class="scene-emoji">🛋️</span></div>
+      <div id="scene" class="scene" aria-label="尋找寵物的場景"></div>
+      <div class="game-actions">
+        <button id="hintButton" class="secondary-button" type="button">💡 提示 <span id="hintCount">0</span></button>
+        <button id="restartButton" class="secondary-button" type="button">↻ 重新挑戰</button>
+      </div>
+      <p id="feedback" class="feedback" role="status">點選物件，看看寵物躲在哪裡！</p>
+    </section>
+
+    <section id="resultScreen" class="panel result-screen hidden" aria-live="polite">
+      <div id="resultIcon" class="result-icon">🎉</div>
+      <p class="eyebrow" id="resultEyebrow">挑戰完成</p>
+      <h2 id="resultTitle">找到寵物了！</h2>
+      <p id="resultMessage">太棒了！</p>
+      <div class="result-score"><span>本關得分</span><strong id="resultScore">0</strong><span id="resultStars">⭐</span></div>
+      <div class="result-buttons">
+        <button id="nextButton" class="primary-button" type="button">下一關 →</button>
+        <button id="againButton" class="secondary-button" type="button">重新挑戰</button>
+        <button id="resultHomeButton" class="secondary-button" type="button">返回首頁</button>
+      </div>
+    </section>
+
+    <footer><span>🐾 Find My Pet V1.0</span><span>用耐心和觀察力找到牠！</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
